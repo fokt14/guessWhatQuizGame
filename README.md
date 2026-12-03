@@ -16,10 +16,12 @@ Players can create private rooms using a PIN code and compete against friends in
 - **Database:** Firebase Firestore
 
 ## Core Features
-
+- Load-tested for 40+ concurrent players without lag.
 - Real-time multiplayer communication via WebSockets.
 - PIN-based private room generation.
+- Uses tokens and the visibilitychange API to instantly restore a player's game if their screen turns off.
 - Host and player role separation.
+- Built-in timeouts ensure the game advances even if players disconnect or go idle.
 - Randomized selection of 10 unique questions per match.
 - Responsive design for mobile and desktop.
 
