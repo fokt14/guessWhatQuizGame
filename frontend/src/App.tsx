@@ -30,6 +30,8 @@ function App() {
   const [myPlayer, setMyPlayer] = useState<Player | null>(null);
   const [hasAnsweredCurrentQuestion, setHasAnsweredCurrentQuestion] = useState(false);
 
+  const [hostPlays, setHostPlays] = useState(true);
+
 
   const handleReturnToMenu = (myRole: any) => {
     setStateOfPlayer('MENU');
@@ -297,7 +299,7 @@ function App() {
 
   if (stateOfPlayer === 'ROUND_RESULTS') {
 
-    return <LeaderBoardScreen myPlayer={myPlayer} playersList={players} myRole={myRole} onNextQuestion={handleNextQuestion} isLastQuestion={isLastQuestion} onRestartGame={handleRestartGame} onEndGame={handleEndGame} />
+    return <LeaderBoardScreen myPlayer={myPlayer} playersList={players} myRole={myRole} onNextQuestion={handleNextQuestion} isLastQuestion={isLastQuestion} onRestartGame={handleRestartGame} onEndGame={handleEndGame} hostPlays={hostPlays} />
   }
 
   if (stateOfPlayer === 'LOBBY_PLAYER') {
@@ -344,7 +346,7 @@ function App() {
   }
 
   if (stateOfPlayer === 'FEEDBACK') {
-    return <FeedBackScreen myPlayer={myPlayer} question={currentQuestion} ></FeedBackScreen>
+    return <FeedBackScreen myPlayer={myPlayer} question={currentQuestion} hostPlays={hostPlays} ></FeedBackScreen>
   }
 
   // RETURNING UI FOR MENU AND LOBBY HOST STATES
@@ -385,12 +387,21 @@ function App() {
           ) : (
             // Lobby Host View
             <div className="mt-4 flex w-full flex-col items-center justify-center gap-4 text-black">
+              <div className="flex flex-col w-full items-center justify-center gap-2">
+                <h4 className='text-lg font-bold md:text-xl'>Does the Host play?</h4>
+                <label className="inline-flex items-center me-5 cursor-pointer">
+                  <input type="checkbox" onChange={() => setHostPlays(!hostPlays)} className="sr-only peer" checked={hostPlays} />
+                  <div className="relative w-9 h-5 bg-gray-200 rounded-full peer dark:bg-gray-700  peer-focus:ring-green-300  peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600 dark:peer-checked:bg-green-600"></div>
+                </label>
+              </div>
               <h2 className="text-xl font-bold text-black/80">Room PIN:</h2>
               <h1 className="text-5xl font-black tracking-widest md:text-7xl">{pin}</h1>
+
 
               <h3 className="mt-4 text-lg font-bold md:text-xl">
                 Players in the room ({players.length}) / {MAX_PLAYERS_IN_ROOM}
               </h3>
+
 
               <div className="w-full min-h-0 touch-pan-y overscroll-y-contain rounded-2xl p-4 md:p-6 scroll-box-player">
                 <ul className="flex flex-wrap justify-center gap-2 md:gap-3">

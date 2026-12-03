@@ -6,9 +6,10 @@ import type { Player, Question } from "../interfaces/interfaces";
 interface FeedBackScreenProps {
     myPlayer: Player | null;
     question: Question | null;
+    hostPlays: boolean;
 }
 
-export default function FeedBackScreen({ myPlayer, question }: FeedBackScreenProps) {
+export default function FeedBackScreen({ myPlayer, question, hostPlays }: FeedBackScreenProps) {
 
     const [barWidth, setBarWidth] = useState('100%');
 
@@ -22,7 +23,7 @@ export default function FeedBackScreen({ myPlayer, question }: FeedBackScreenPro
         return () => clearTimeout(timer);
     }, []);
 
-    if (myPlayer?.role === 'HOST') {
+    if (myPlayer?.role === 'HOST' && !hostPlays) {
         return (
             <div className={`flex min-h-dvh w-full flex-col items-center justify-center px-4 py-6 text-center transition-colors duration-500 bg-blue-400 text-white`}>
                 <h1 className="mb-6 text-4xl font-black uppercase tracking-widest drop-shadow-md sm:mb-8 sm:text-6xl md:text-8xl">

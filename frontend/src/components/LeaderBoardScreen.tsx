@@ -9,9 +9,10 @@ interface LeaderBoardScreenProps {
     isLastQuestion: boolean;
     onRestartGame: () => void;
     onEndGame: () => void;
+    hostPlays: boolean;
 }
 
-export default function LeaderBoardScreen({ myPlayer, playersList, myRole, onNextQuestion, isLastQuestion, onRestartGame, onEndGame }: LeaderBoardScreenProps) {
+export default function LeaderBoardScreen({ myPlayer, playersList, myRole, onNextQuestion, isLastQuestion, onRestartGame, onEndGame, hostPlays }: LeaderBoardScreenProps) {
 
     const sortedPlayers = [...playersList].sort((a, b) => b.points - a.points);
     const podiumPlayers = sortedPlayers.slice(0, 3);
@@ -63,7 +64,7 @@ export default function LeaderBoardScreen({ myPlayer, playersList, myRole, onNex
             </h1>
 
             <h4>
-                {myPlayer && myPlayer.role !== "HOST" && !isLastQuestion && (
+                {myPlayer && hostPlays && !isLastQuestion && (
                     <div className={`mb-6 text-lg font-bold drop-shadow-md sm:text-xl md:text-2xl text-black'}`}>
                         You are in <span className={isLastQuestion ? 'text-yellow-300' : 'text-blue-600'}> {sortedPlayers.findIndex(player => player.id === myPlayer.id) + 1}º</span> place with <span className={isLastQuestion ? 'text-yellow-300' : 'text-blue-600'}>{myPlayer.points} pts</span>
                     </div>
@@ -126,7 +127,7 @@ export default function LeaderBoardScreen({ myPlayer, playersList, myRole, onNex
                             </h2>
 
 
-                            {myPlayer && myPlayer.role !== "HOST" && (
+                            {myPlayer && hostPlays && (
 
                                 <div className={`mb-6 text-lg font-bold drop-shadow-md sm:text-xl md:text-2xl text-black'}`}>
                                     You are in <span className='text-blue-600'> {sortedPlayers.findIndex(player => player.id === myPlayer?.id) + 1}º</span> place with <span className='text-blue-600'>{myPlayer?.points} pts</span>
