@@ -42,7 +42,7 @@ npm install
 Create a `.env` file in the `server` root directory:
 
 ```env
-PORT=3001
+PORT=3000
 FRONTEND_URL=http://localhost:5173
 FIREBASE_CREDENTIALS={"type":"service_account", ...}
 ```
