@@ -14,11 +14,18 @@ interface LeaderBoardScreenProps {
 
 export default function LeaderBoardScreen({ myPlayer, playersList, myRole, onNextQuestion, isLastQuestion, onRestartGame, onEndGame, hostPlays }: LeaderBoardScreenProps) {
 
-    const sortedPlayers = [...playersList].sort((a, b) => b.points - a.points);
+    let activePlayers = [...playersList]
+
+    if (!hostPlays) {
+        activePlayers = activePlayers.filter(player => player.role !== "HOST");
+    }
+    const sortedPlayers = activePlayers.sort((a, b) => b.points - a.points);
     const podiumPlayers = sortedPlayers.slice(0, 3);
     const [countdown, setCountdown] = useState<number | null>(isLastQuestion ? 5 : null);
     const [revealedPodiumCount, setRevealedPodiumCount] = useState(0);
     const podiumRevealComplete = countdown === null && revealedPodiumCount >= podiumPlayers.length;
+
+
 
     useEffect(() => {
         if (!isLastQuestion || countdown === null) return;
@@ -174,6 +181,12 @@ export default function LeaderBoardScreen({ myPlayer, playersList, myRole, onNex
                         })}
                     </div>
                 </>
+            )}
+
+            {sortedPlayers.length === 0 && (
+                <div className={`mb-6 mt-5 text-lg font-bold drop-shadow-md sm:text-xl md:text-2xl text-black'}`}>
+                    Try to play with someone or activate the Host to play option.
+                </div>
             )}
 
             {myRole === "HOST" && (!isLastQuestion || podiumRevealComplete) && (
